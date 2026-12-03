@@ -40,8 +40,8 @@ Forma parte de PeritoMXOS 1.0 AZTECA, y funciona en cualquier Linux con Python 3
 Requisitos: **Ubuntu 26.04 LTS** o **PeritoMXOS 1.0** (probado en Ubuntu 26.04 con PySide6 6.10).
 
 ```bash
-wget https://github.com/dbuenoperito/peritomxos-casos/releases/download/v0.1.0/peritomxos-casos_0.1.0_all.deb
-wget https://github.com/dbuenoperito/peritomxos-casos/releases/download/v0.1.0/SHA256SUMS
+wget https://github.com/comunidad-peritos-mexico/peritomxos-casos/releases/download/v0.1.0/peritomxos-casos_0.1.0_all.deb
+wget https://github.com/comunidad-peritos-mexico/peritomxos-casos/releases/download/v0.1.0/SHA256SUMS
 sha256sum -c SHA256SUMS
 sudo apt install ./peritomxos-casos_0.1.0_all.deb
 ```
