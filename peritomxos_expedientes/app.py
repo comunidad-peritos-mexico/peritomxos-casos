@@ -1608,7 +1608,26 @@ class VentanaPrincipal(QMainWindow):
                           "<p>Los datos se guardan solo en este equipo. Sin telemetría ni conexiones externas.</p>")
 
 
+def instalar_menu() -> int:
+    """Agrega «PeritoMXOS Casos» al menú de aplicaciones del usuario (instalación con pipx)."""
+    destino = Path.home() / ".local/share/applications/org.peritomxos.Expedientes.desktop"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text("[Desktop Entry]\nType=Application\nName=PeritoMXOS Casos\n"
+                       "GenericName=Administración de casos periciales\n"
+                       "Comment=Casos, agenda, clientes, honorarios, evidencias y cadena de custodia\n"
+                       "Exec=peritomxos-casos\nIcon=peritomxos-expedientes\nTerminal=false\n"
+                       "Categories=Office;X-PeritoMXOS;X-PeritoMXOS-Expedientes;\nStartupWMClass=peritomxos-expedientes\n",
+                       encoding="utf-8")
+    print(f"Listo: PeritoMXOS Casos aparece en el menú de aplicaciones ({destino}).")
+    return 0
+
+
 def main() -> int:
+    if "--instalar-menu" in sys.argv:
+        return instalar_menu()
+    if "--version" in sys.argv:
+        print(f"{NOMBRE} {__version__}")
+        return 0
     app = QApplication(sys.argv)
     app.setApplicationName("peritomxos-expedientes")
     app.setApplicationDisplayName(NOMBRE)

@@ -12,3 +12,4 @@
 - Avisos de legalidad del acto (CNPP arts. 251, 252, 274 y 291).
 - Reporte del caso en PDF para el expediente físico, con el estilo de los documentos de la Comunidad.
 - Exportación JSON y CSV; borrador de dictamen.
+- Instaladores: paquete .deb (Debian/Ubuntu/PeritoMXOS) y paquete universal para pipx (cualquier Linux con Python 3.10+).

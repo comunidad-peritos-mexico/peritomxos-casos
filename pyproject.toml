@@ -3,18 +3,18 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "peritomxos-expedientes"
+name = "peritomxos-casos"
 version = "0.1.0"
 description = "Gestión de expedientes periciales y cadena de custodia de evidencia digital (PeritoMXOS)"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.10"
 license = "LicenseRef-Todos-los-derechos-reservados"
 license-files = ["LICENSE"]
 authors = [{ name = "Comunidad de Peritos en Informática Forense México" }]
-dependencies = ["PySide6", "reportlab", "pillow"]
+dependencies = ["PySide6-Essentials>=6.5", "reportlab>=3.6", "pillow>=9"]
 
 [project.gui-scripts]
-peritomxos-expedientes = "peritomxos_expedientes.app:main"
+peritomxos-casos = "peritomxos_expedientes.app:main"
 
 [tool.setuptools]
 packages = ["peritomxos_expedientes"]

@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # =============================================================================
-# construir-deb.sh — Genera el paquete instalable dist/peritomxos-casos_<versión>_all.deb
+# construir-deb.sh — Genera los instaladores en dist/:
+#   peritomxos-casos_<versión>_all.deb            Debian, Ubuntu, Linux Mint, PeritoMXOS (apt)
+#   peritomxos_casos-<versión>-py3-none-any.whl   cualquier distribución Linux (pipx)
 #
 # Uso:  herramientas/construir-deb.sh
-# No requiere root. Resultado: dist/*.deb + dist/SHA256SUMS
+# No requiere root. Resultado: dist/*.deb, dist/*.whl y dist/SHA256SUMS
 # Instalación (en el equipo destino):  sudo apt install ./peritomxos-casos_<versión>_all.deb
 # =============================================================================
 set -euo pipefail
@@ -56,6 +58,11 @@ chmod 0755 "$D/usr/bin/$PAQ"
 mkdir -p dist
 SALIDA="dist/${PAQ}_${VERSION}_all.deb"
 dpkg-deb --root-owner-group -Zxz --build "$D" "$SALIDA" >/dev/null
-(cd dist && sha256sum "$(basename "$SALIDA")" > SHA256SUMS)
+# Paquete universal (wheel) para pipx en cualquier distribución Linux
+rm -f dist/*.whl
+python3 -m pip wheel . --no-deps --quiet -w dist >/dev/null 2>&1 || \
+    "${PYTHON_WHEEL:-python3}" -m pip wheel . --no-deps --quiet -w dist
+rm -rf build ./*.egg-info
+(cd dist && sha256sum ./*.deb ./*.whl | sed 's# \./# #' > SHA256SUMS)
 echo "Paquete: $SALIDA ($(du -h "$SALIDA" | cut -f1))"
 cat dist/SHA256SUMS

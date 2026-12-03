@@ -37,26 +37,36 @@ Forma parte de PeritoMXOS 1.0 AZTECA, y funciona en cualquier Linux con Python 3
 
 ## Instalación
 
-Requisitos: **Ubuntu 26.04 LTS** o **PeritoMXOS 1.0** (probado en Ubuntu 26.04 con PySide6 6.10).
-
+### Opción 1 — Debian, Ubuntu, Linux Mint, Pop!_OS y PeritoMXOS (paquete .deb)
+Requiere Ubuntu 26.04 / Debian 13 o posterior (por las bibliotecas PySide6 de los repositorios).
 ```bash
 wget https://github.com/comunidad-peritos-mexico/peritomxos-casos/releases/download/v0.1.0/peritomxos-casos_0.1.0_all.deb
 wget https://github.com/comunidad-peritos-mexico/peritomxos-casos/releases/download/v0.1.0/SHA256SUMS
-sha256sum -c SHA256SUMS
+sha256sum -c --ignore-missing SHA256SUMS
 sudo apt install ./peritomxos-casos_0.1.0_all.deb
-```
-
-Abrir: menú de aplicaciones → **PeritoMXOS Casos**, o en la terminal:
-
-```bash
 peritomxos-casos
 ```
+Desinstalar: `sudo apt remove peritomxos-casos`
 
-Desinstalar (sus casos se conservan en `~/Expedientes` y `~/.local/share/peritomxos-expedientes`):
+### Opción 2 — Cualquier distribución Linux (Fedora, openSUSE, Arch, Manjaro, Ubuntu antiguos…)
+Requiere Python 3.10 o posterior y **pipx**:
+
+| Distribución | Instalar pipx |
+|---|---|
+| Ubuntu / Debian / Mint | `sudo apt install pipx` |
+| Fedora | `sudo dnf install pipx` |
+| openSUSE | `sudo zypper install python3-pipx` |
+| Arch / Manjaro | `sudo pacman -S python-pipx` |
 
 ```bash
-sudo apt remove peritomxos-casos
+pipx ensurepath
+pipx install https://github.com/comunidad-peritos-mexico/peritomxos-casos/releases/download/v0.1.0/peritomxos_casos-0.1.0-py3-none-any.whl
+peritomxos-casos --instalar-menu
+peritomxos-casos
 ```
+`--instalar-menu` agrega el programa al menú de aplicaciones. Desinstalar: `pipx uninstall peritomxos-casos`
+
+En ambos casos los casos del perito se conservan en `~/Expedientes` y `~/.local/share/peritomxos-expedientes`.
 
 Versiones publicadas y sus cambios: sección **Releases** de este repositorio. La versión instalada
 se ve en *Ayuda → Acerca de*.
