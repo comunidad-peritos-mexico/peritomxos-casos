@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=PeritoMXOS Casos
+GenericName=Administración de casos periciales
+Comment=Casos, agenda, clientes, honorarios, evidencias y cadena de custodia
+Exec=peritomxos-expedientes
+Icon=peritomxos-expedientes
+Terminal=false
+Categories=Office;X-PeritoMXOS;X-PeritoMXOS-Expedientes;
+Keywords=expediente;cadena de custodia;dictamen;hash;perito;forense;
+StartupWMClass=peritomxos-expedientes

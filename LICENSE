@@ -1,0 +1,33 @@
+PeritoMXOS Casos
+Copyright (c) 2026 Comunidad de Peritos en Informática Forense México.
+Todos los derechos reservados.
+
+LICENCIA DE USO
+
+1. Se concede a cualquier persona, sin costo, el permiso de DESCARGAR, INSTALAR y USAR
+   este programa (en su forma de paquete publicado por la Comunidad) para su trabajo
+   pericial, personal, académico o institucional.
+
+2. Sin autorización previa y por escrito de la Comunidad de Peritos en Informática
+   Forense México, NO se permite:
+   a) copiar, modificar, traducir o crear obras derivadas del código fuente;
+   b) redistribuir, vender, sublicenciar o publicar el programa o su código, total o
+      parcialmente, con o sin modificaciones;
+   c) eliminar o alterar los avisos de derechos de autor, la marca PeritoMXOS o el
+      escudo de la Comunidad.
+
+3. La publicación del código fuente en GitHub tiene fines de transparencia y
+   verificación; no implica la concesión de ninguna licencia adicional a la del punto 1.
+
+4. El programa se entrega «tal cual», sin garantía de ningún tipo. No certifica el
+   cumplimiento de normas técnicas o jurídicas: el contenido de los registros, reportes
+   y dictámenes es responsabilidad del perito que los elabora y firma.
+
+5. La marca «PeritoMXOS», sus logotipos y el escudo de la Comunidad de Peritos en
+   Informática Forense México son de uso reservado.
+
+Componentes de terceros: el programa utiliza bibliotecas instaladas por el sistema
+operativo con sus propias licencias (PySide6/Qt: LGPL-3.0; ReportLab: BSD; Pillow:
+MIT-CMU), que no se modifican ni se incluyen en este paquete.
+
+Contacto: https://www.informaticoforense.mx/
